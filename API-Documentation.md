@@ -1,6 +1,42 @@
-## Web3data-js
+## Contents
+[Getting Started](#getting-started)
+<br/>&nbsp;&nbsp;[Installation](#installation)
+<br/>&nbsp;&nbsp;[Usage](#usage)
+<br/>[Web3data-js API](#web3data-js-api)
+<br/>&nbsp;&nbsp;[Web3data](#web3data)
+<br/>&nbsp;&nbsp;[Blockchains](#blockchains)
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;[.blockchains()](#blockchains-1)
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;[.blockchains(blockchainId/slug)](#blockchainsblockchainidslug)
+<br/>&nbsp;&nbsp;[Addresses](#addresses)
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;[.Address(hash)](#addresshash)
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;[.addresses()](#addresses-1)
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;[.addresses(hash)](#addresseshash)
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[.info()](#info)
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[.stats()](#stats)
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[.transactions()](#transactions)
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[.transactions(txhash)](#transactionstxhash)
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[.logs()](#logs)
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[.logs(logHash)](#logsloghash)
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[.messages()](#messages)
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[.messages(messageHash)](#messagesmessagehash)
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[.tokens()](#tokens)
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[.tokens(tokenHash)](#tokenstokenhash)
+<br/>&nbsp;&nbsp;[Modifiers](#modifiers)
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;[Filters](#filters)
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[.filter(filterOptions)](#filterfilteroptions)
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;[Pagination](#pagination)
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[.limit(n)](#limitn-or-sizen)
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[.offset(index)](#offsetindex-or-pageindex)
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[.orderBy(fieldName)](#orderbyfieldname)
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[.direction(dir)](#directiondir)
+<br/>&nbsp;&nbsp;[Websockets](#websockets)
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;[.websockets()](#websockets-1)
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;[.websockets(options)](#websocketsoptions)
 
-### Methods
+## Getting Started
+### Installation
+### Usage
+## Web3data-js API
 #### web3data
 `Web3data(configObject)`
 The `web3data` object provides all methods.
