@@ -1,3 +1,4 @@
+
 ## Contents
 [Getting Started](#getting-started)
 <br/>&nbsp;&nbsp;[Installation](#installation)
@@ -21,7 +22,7 @@
 <br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[.messages(messageHash)](#messagesmessagehash)
 <br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[.tokens()](#tokens)
 <br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[.tokens(tokenHash)](#tokenstokenhash)
-<br/>&nbsp;&nbsp;[Modifiers](#modifiers)
+<br/>&nbsp;&nbsp;[Modifiers](#modifiers-8)
 <br/>&nbsp;&nbsp;&nbsp;&nbsp;[Filters](#filters)
 <br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[.filter(filterOptions)](#filterfilteroptions)
 <br/>&nbsp;&nbsp;&nbsp;&nbsp;[Pagination](#pagination)
@@ -33,9 +34,29 @@
 <br/>&nbsp;&nbsp;&nbsp;&nbsp;[.websockets()](#websockets-1)
 <br/>&nbsp;&nbsp;&nbsp;&nbsp;[.websockets(options)](#websocketsoptions)
 
-## Getting Started
+# Getting started
+
 ### Installation
-### Usage
+
+#### Node
+```js
+npm install web3data
+```
+#### Yarn
+```js
+yarn add web3data
+```
+#### As Browser Module
+##### CDN
+```html
+<script src=".../web3data.min.js"></script>
+```
+##### Bower 
+```js
+bower install web3data
+```
+<!-- ### Usage -->
+
 ## Web3data-js API
 #### web3data
 `Web3data(configObject)`
@@ -63,11 +84,12 @@ const web3data = new Web3data(config)
 ##### Parameters
 - None
 ##### Returns
-- Type: `Array` - An array containing a list of currently indexed blockchain data objects. (More details below[link])
+- Type: `Array` - An array containing a list of currently indexed [blockchain data objects](#blockchainsblockchainidslug).
 ##### Example
 ```js
 let blockchains = web3data.blockchains()
 console.log(blockchains)
+
 /* --- Returns --- */
 [
 	{
@@ -98,7 +120,7 @@ or
 	    - `decimals` | Type: `Int` - The number of significant digits, per smart contract definition 
 	    - `unit` | Type: `String` - The name of the smallest denomination of a token
 	    - `utility` | Type: `String` - The name of the unit of computation, based proof of work systems
-	    - `token` | Type: `` - The name of the payment medium of a network
+	    - `token` | Type: `String` - The name of the payment medium of a network
 	    - `ethAddress` | Type: `String` - The address of the smart contract on Ethereum that is used for inter-chain communication
 	- `consensus` | Type: `String` - The type of consensus mechanism employed by the network // TODO: List possible values
 	- `name` | Type: `String` - The name of the blockchain
@@ -109,7 +131,7 @@ or
 
 ##### Example
 ```js
-let blockchains = web3data.blockchains("1c9c969065fcd1cf")
+let blockchains = web3data.blockchains("1c9c969065fcd1cf" /*Ethereum Mainnet id*/)
 console.log(blockchains)
 
 /* --- Returns --- */
@@ -169,11 +191,11 @@ Retrieves paginated list of addresses in a blockchain.
 ##### Example
 ```js
 let addresses = web3data.addresses()
-console.log(addresses) /* ??? */
+console.log(addresses)
 ```
 #### .addresses(hash)
 `web3data.addresses(hash)`
-Retrieves data pertaining to the specified address (invokes `.info()` under the hood). Can be chained with other methods as shown below. 
+Retrieves data pertaining to the specified address (invokes [`.info()`](#info) under the hood). Can be chained with other methods as shown below. 
 ##### Parameters
 - `hash` | Type: `String` - The address hash
 ##### Returns
@@ -223,7 +245,7 @@ console.log(address.info())
         slug: 'fake-testnet',
         blockchainId: '40592292843cb4de',
         link: 'https://fake-testnet.amberdata.io/addresses/:hash',
-     },
+     }
   },
   {
     type: 'address',
@@ -235,7 +257,6 @@ console.log(address.info())
         blockchainId: '123abc456def789',
         link: 'https://fake-testnet2.amberdata.io/addresses/:hash',
     }
-    ,
   }
 ]
 ```
@@ -259,7 +280,7 @@ Provides key insights into history, operations & metrics of an address
 	- `symbol`* | Type: `String` - The token symbol
 	- `totalSupply`* | Type: `String` - Total number of tokens in circulation
 	- `totalValueUSD`* | Type: `String` - Total value of all tokens
-	- `unitValueUSD`* | Type: `String` - (confirm) 
+	- `unitValueUSD`* | Type: `String` - The value of the token in USD
 
 **specific to contract addresses*
 ##### Example
@@ -272,7 +293,6 @@ console.log(address.stats())
 
 /* --- Returns --- */
 {
-  adoption: 123,
   balance: '1392408324.943209090',
   balanceIn: '1392408324.943209090',
   balanceOut: '0',
@@ -284,14 +304,12 @@ console.log(address.stats())
   totalSupply: '1000000000.0000000000000000',
   totalValueUSD: '881363131.50000000000000000000000000',
   unitValueUSD: '0.8813631315',
-  usage: 234,
-  retention: '23%',
 }
 ```
 ---
 #### .transactions()
 `web3data.addresses(hash).transactions()`
-Retrieves a list of all transactions pertaining to the specified address. Can be used with filters and pagination.(TODO: add links)
+Retrieves a list of all transactions pertaining to the specified address.
 ##### Modifiers: 
 - `filter` 
 - `pagination`
@@ -301,8 +319,8 @@ Retrieves a list of all transactions pertaining to the specified address. Can be
 - Type: `Array` - An array of transaction objects
 ##### Example
 ```js
-let transactions = web3data.addresses("0x407d73d...").transactions()
-console.log(transactions)
+let allTransactions = web3data.addresses("0x407d73d...").transactions()
+console.log(allTransactions)
 // or 
 let address = new web3data.Address("0x407d73d...")
 console.log(address.transactions())
@@ -313,7 +331,6 @@ console.log(address.transactions())
 	'records': [
 	{
 		'blockNumber': '6124274',
-		'index': 28,
 		.
 		.
 		'amount': {...}
@@ -334,16 +351,40 @@ Retrieves data pertaining to the specified transaction hash.
 - `txhash` | Type: `String` - The transaction hash
 ##### Returns
 - Type: `Object` - An object containing data pertaining to the specified transaction
-	- `blockNumber` | Type `String` - 
-	- `index` | Type `Int` - 
-	- `hash`
-
- //TODO: FIll in^^^
+	- `blockNumber` | Type `String` - The blocknumber of the block which contains the specified transaction.
+	- `index` | Type `Int` - (?)
+	- `hash` | Type `String` - The transaction hash
+	- `timestamp` | Type `String` - (Conf) The time of when the transaction was mined
+	- `value`| Type `String` - (?)
+	- `from` | Type `String` - The address hash of the sender
+	- `to` | Type `String` - The address hash of the recipient
+	- `gasLimit` | Type `Object` - An object containing details about the gas price of the transaction
+		- `type` | Type `String` - (?)
+		- `unit` | Type `String` - (?)
+		- `value` | Type `String` - (?)
+	- `gasPrice` | Type `Object` - An object containing details about the gas price of the transaction
+		- `type` | Type `String` - 
+		- `unit` | Type `String` - 
+		- `value` | Type `String` - 
+	- `gasUsed` | Type `Object` - An object containing details about the gas used in the transaction
+		- `type` | Type `String` - 
+		- `unit` | Type `String` - 
+		- `value` | Type `String` - 
+	- `confirmations` | Type `String` - The number of confirmations on the block in which this transaction resides
+	- `fee` | Type `Object` - An object containing details about the transaction fee
+		- `type` | Type `String` - 
+		- `unit` | Type `String` - 
+		- `value` | Type `String` - The transaction fee amount
+	-  `miner` | Type `String` - The address hash of the miner who mined the block in which this transaction resides
+	- `amount` | Type `Object` - An object containing details about the amount that was transferred in the transaction
+		- `type` | Type `String` - 
+		- `unit` | Type `String` - 
+		- `value` | Type `String` - 
 
 ##### Example
 ```js
-let transactions = web3data.addresses("0x407d73d...").transactions("0xe9b36f1...")
-console.log(transactions)
+let singleTransaction = web3data.addresses("0x407d73d...").transactions("0xe9b36f1...")
+console.log(singleTransaction)
 // or 
 let address = new web3data.Address("0x407d73d...")
 console.log(address.transactions("0xe9b36f1..."))
@@ -366,7 +407,10 @@ console.log(address.transactions("0xe9b36f1..."))
 ##### Parameters
 - None
 ##### Returns
-- Type: `Array` - 
+- Type: `Object` - An object contain log information about the specified address.
+	- `totalRecords` | Type `Int` - The total number of log records
+	- `records` | Type `Array` - An array containing a list of log objects. (See below)
+
 ##### Example
 ```js
 let addressLogs = web3data.addresses("0x407d73d...").logs()
@@ -374,23 +418,51 @@ console.log(addressLogs)
 // or
 let address = new web3data.Address("0x407d73d...")
 console.log(address.logs())
+
 /* --- Returns --- */
-/* TODO: Fill in */
+{
+	"totalRecords": 5,
+	"records": [
+		{...},
+		{...},
+		.
+		.
+		{...}
+	]
+}
 ```
 ---
 
 #### .logs(logHash)
 `web3data.addresses(hash).logs(logHash)`
 ##### Parameters
-- `logHash` | Type: `String`
+- `logHash` | Type: `String` - The hash of the log 
 ##### Returns
-- Type: `Object` - 
+- Type: `Object` - An object contain log information about the specified address.
+	- `LogIndex` | Type `Int` - The index of the log
+	- `adress` | Type `String` - 
+	- `data` | Type `Array` - 
+	- `topics` | Type `Array` - 
+	- `name` | Type `String` - 
+
 ##### Example
 ```js
-/* --- Returns --- */
-/* TODO: Fill in */
-```
+let addressLog = web3data.addresses("0x407d73d...").logs("0x6f8f73...")
+console.log(addressLog)
+// or
+let address = new web3data.Address("0x407d73d...")
+console.log(address.logs("0x6f8f73..."))
 
+/* --- Returns --- */
+{
+	"logIndex": 8,
+	"address": "0xdd9fd6b6f8f7ea932997992bbe67eabb3e316f3c",
+	"data": ["67c026...", "79646d...", ..."2dab3f..."],
+	"topics": ["0x8f36...", "0x0000..."],
+	"name": null
+},
+
+```
 ---
 #### .messages()
 `web3data.addresses(hash).messages()`
@@ -398,27 +470,66 @@ console.log(address.logs())
 - `filter` 
 - `pagination`
 ##### Parameters
-- `logIndex` | Type: `Int`
+- None
 ##### Returns
-- Type: `Array` - 
+- Type: `Object` - An object containing messages corresponding to the specified address
+	- `totalRecords` | Type `Int` - The total number of messages
+	- `records` | Type `Array` - An array containing a list of message objects (see below).
+
 ##### Example
 ```js
-
+let messages = web3data.addresses("0x407d73d...").messages()
+console.log(messages)
+// or
+let address = new web3data.Address("0x407d73d...")
+console.log(address.messages())
 /* --- Returns --- */
-/* TODO: Fill in
+{
+	"totalRecords": 5,
+	"records": [
+		{...},
+		{...},
+		.
+		.
+		{...}
+	]
+}
 ```
 ---
 #### .messages(messageHash)
 `web3data.addresses(hash).messages(messageHash)`
 ##### Parameters
-- `messageHash` | Type: `String`
+- `messageHash` | Type: `String` The has of the message
 ##### Returns
-- Type: `Object` - 
+- Type: `Object` - An object containing details about a message
+	- `initialGas` | Type: `String`
+	- `leftOverGas` | Type: `String`
+	- `from` | Type: `String` - The address hash of the message sender
+	- `to` | Type: `String` - The address hash of the message recipient
+	- `value` | Type: `String` -
+	- `depth` | Type: `Int` -
+	- `opcode` | Type: `String` -
+	- `error` | Type: `String` - The error message if applicable
+	- `messageIndex` | Type: `Int` - (Conf)The index of the message within the `records` array
 ##### Example
 ```js
-
+let message = web3data.addresses("0x407d73d...").messages("0xe9b36f1...")
+console.log(message)
+// or 
+let address = new web3data.Address("0x407d73d...")
+console.log(address.messages("0xe9b36f1..."))
 /* --- Returns --- */
-/* TODO: Fill in
+{
+	"initialGas": "98065",
+	"leftOverGas": "39992",
+	"from": "0xc35a5fe...",
+	"to": "0x06012c...",
+	"value": "8000000000000000",
+	"depth": 0,
+	"opcode": "CALL",
+	"error": "",
+	"messageIndex": 0
+}
 ```
 ---
 #### .tokens()
@@ -429,37 +540,65 @@ console.log(address.logs())
 ##### Parameters
 - None
 ##### Returns
-- Type: `Array` - 
+- Type: `Object` - An object contain messages corresponding to the specified address
+	- `totalBalance` | Type `Int` - The total ??
+(Q: Why is this not a string? Why is it also not total records?)
+	- `records` | Type `Array` - An array containing a list of token objects which details tokens owned by the specified address (see below).
 ##### Example
 ```js
 /* --- Returns --- */
-/* TODO: Fill in
+{
+  "totalBalance": 334.80467768332375,
+  "records": [
+		{...},
+		{...},
+		.
+		.
+		{...}
+  ]
+}
 ```
 ---
 #### .tokens(tokenHash)
 `web3data.addresses(hash).tokens(tokenHash)`
 ##### Parameters
-- `tokenHash` | Type: `String` - The address of the token 
+- `tokenHash` | Type: `String` - (Conf) The address hash of the token 
 ##### Returns
-- Type: `Object` - 
+- Type: `Object` - An object containing details about a token owned by the specified address 
+	- `address` | Type: `String` - (Conf) The address hash of the token 
+	- `name` | Type: `String` - The token name
+	- `symbol` | Type: `String` - The token symbol
+	- `totalSupply` | Type: `String` - Total number of tokens in circulation
+	- `unitValue` | Type: `String` -
+	- `totalValue` | Type: `String` -
 ##### Example
 ```js
 
 /* --- Returns --- */
-/* TODO: Fill in
+
+{
+    "address": "0x08f5a9...",
+    "name": "Tierion Network Token",
+    "symbol": "TNT",
+    "totalSupply": "14864.2730000000000000",
+    "unitValue": "0.0225241206",
+    "totalValue": "334.80467768332380000000000000"
+}
 ```
----
+
+## Modifiers
+
 ### Filters
 ####  .filter(filterOptions)
 `web3data.address(hash).transactions().filter(filterOptions)`
 ##### Parameters
 - `filterOptions` | Type: `Object` - An object containing desired filter options
-	- `status` | Type: `String` -
+	- `status` | Type: `String` - (what does this apply to? transactions doesn't have `status` field) 
 	- `dateStart` | Type: `String` - ISO Formatted date 
 	- `dateEnd` | Type: `String` - ISO Formatted date 
 	- `from` | Type: `String` - The address hash of the sender
 	- `to` | Type: `String` - The address hash of the recipient
-	- `blockNumber` | Type: `Int` - 
+	- `blockNumber` | Type: `Int` - The blocknumber
 ##### Returns
 - Type: `Object` - 
 ##### Example
@@ -485,31 +624,35 @@ console.log(transactions)
 ##### Parameters
 - `n` | Type: `Int` - Number of results per page
 ##### Returns
-- Type: `Array` - 
+- Type: `Array` - An array containing `n` results. (Is there a page number?) 
+
 ##### Example
 ```js
 /* --- Returns --- */
-/* TODO: Fill in
+/* TODO: Fill in */
 ```
 ---
 #### .offset(index) or .page(index)
 `web3data.address(hash).transactions().offset(index)`
+Used to retrieve a single page from the list of pages returned by `.limit(n)`.
 ##### Parameters
-- `index` | Type: `Int` - Index of the page to display. Required:  `index` < `totalPages`
+- `index` | Type: `Int` - Index of the page to display. . Required:  `index` < `n` (totla pages)
 ##### Returns
-- Type: `Array` - 
+- Type: `Array` - An array containing the results of the query
 ##### Example
 ```js
 /* --- Returns --- */
-/* TODO: Fill in
+/* TODO: Fill in */
 ```
 ---
 #### .orderBy(fieldName)
 `web3data.address(hash).transactions().orderBy(fieldName)`
+Order the returned results by the specified field. 
+**Note: Currently, only the default value is supported.**
 ##### Parameters
-- `fieldName` | Type: `String` *(default)* `timestamp`
+- `fieldName` | Type: `String`  the name of the field by which to order (default value: `timestamp`)*
 ##### Returns
-- Type: `Array` - 
+- Type: `Array` - An array containing the results of the query
 ##### Example
 ```js
 
@@ -519,10 +662,11 @@ console.log(transactions)
 ---
 #### .direction(dir)
 `web3data.address(hash).transactions().direction(dir)`
+The direction of which to order the results of query. 
 ##### Parameters
-- `dir` | Type: `String` - The direction with which to order the results. Accepted values: `asc`, `desc`
+- `dir` | Type: `String` - The direction with which to order the results. Accepted values: `asc`, `desc`.
 ##### Returns
-- Type: `Array` - 
+- Type: `Array` - An array containing the results of the query
 ##### Example
 ```js
 
@@ -543,10 +687,6 @@ socket.on(eventName, function(payload))
 socket.off
 socket.close
 ```
-
-
-
-
 
 ##### Parameters
 - None
