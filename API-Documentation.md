@@ -352,16 +352,16 @@ Retrieves data pertaining to the specified transaction hash.
 ##### Returns
 - Type: `Object` - An object containing data pertaining to the specified transaction
 	- `blockNumber` | Type `String` - The blocknumber of the block which contains the specified transaction.
-	- `index` | Type `Int` - (?)
+	- `index` | Type `Int` - The index of the transaction within the block
 	- `hash` | Type `String` - The transaction hash
-	- `timestamp` | Type `String` - (Conf) The time of when the transaction was mined
-	- `value`| Type `String` - (?)
+	- `timestamp` | Type `String` - The time of when the transaction was confirmed
+	- `value`| Type `String` - The blockchain value
 	- `from` | Type `String` - The address hash of the sender
 	- `to` | Type `String` - The address hash of the recipient
 	- `gasLimit` | Type `Object` - An object containing details about the gas price of the transaction
-		- `type` | Type `String` - (?)
-		- `unit` | Type `String` - (?)
-		- `value` | Type `String` - (?)
+		- `type` | Type `String` - 
+		- `unit` | Type `String` - 
+		- `value` | Type `String` - 
 	- `gasPrice` | Type `Object` - An object containing details about the gas price of the transaction
 		- `type` | Type `String` - 
 		- `unit` | Type `String` - 
@@ -376,10 +376,6 @@ Retrieves data pertaining to the specified transaction hash.
 		- `unit` | Type `String` - 
 		- `value` | Type `String` - The transaction fee amount
 	-  `miner` | Type `String` - The address hash of the miner who mined the block in which this transaction resides
-	- `amount` | Type `Object` - An object containing details about the amount that was transferred in the transaction
-		- `type` | Type `String` - 
-		- `unit` | Type `String` - 
-		- `value` | Type `String` - 
 
 ##### Example
 ```js
@@ -391,12 +387,36 @@ console.log(address.transactions("0xe9b36f1..."))
 
 /* --- Returns --- */
 {
-	'blockNumber': '6124274',
-	'index': 28,
-	.
-	.
-	'amount': {...}
-},
+  "blockNumber": "6124274",
+  "index": 28,
+  "hash": "0xe7be36f174503d8bc40839ca55502b2a27f9aa7ac2bd02da57d3aa408cd51b4b",
+  "timestamp": "2018-08-10T20:19:25.000Z",
+  "value": "0",
+  "from": "0x40120b5a5994f7e3afe3c0a3dc56d1ccb0b75262",
+  "to": "0xe41d2489571d322189246dafa5ebde1f4699f498",
+  "gasLimit": {
+    "type": "metric",
+    "unit": "k",
+    "value": "74.34"
+  },
+  "gasPrice": {
+    "type": "wei",
+    "unit": "Gwei",
+    "value": "20"
+  },
+  "gasUsed": {
+    "type": "metric",
+    "unit": "k",
+    "value": "22.17"
+  },
+  "confirmations": "8",
+  "fee": {
+    "type": "wei",
+    "unit": "ether",
+    "value": "0.0004434"
+  },
+  "miner": "0xea674fdde714fd979de3edf0f56aa9716b898ec8",
+}
 ```
 ---
 #### .logs()
@@ -440,10 +460,10 @@ console.log(address.logs())
 ##### Returns
 - Type: `Object` - An object contain log information about the specified address.
 	- `LogIndex` | Type `Int` - The index of the log
-	- `adress` | Type `String` - 
-	- `data` | Type `Array` - 
-	- `topics` | Type `Array` - 
-	- `name` | Type `String` - 
+	- `address` | Type `String` - The address that the log is associated with 
+	- `data` | Type `Array` - The arguments of the function call
+	- `topics` | Type `Array` - The indexed argument names
+	- `name` | Type `String` - The name of the event 
 
 ##### Example
 ```js
@@ -502,15 +522,15 @@ console.log(address.messages())
 - `messageHash` | Type: `String` The has of the message
 ##### Returns
 - Type: `Object` - An object containing details about a message
-	- `initialGas` | Type: `String`
-	- `leftOverGas` | Type: `String`
+	- `initialGas` | Type: `String` - The gas before the message (transaction) is sent
+	- `leftOverGas` | Type: `String` - The gas after the message (transaction) is sent
 	- `from` | Type: `String` - The address hash of the message sender
 	- `to` | Type: `String` - The address hash of the message recipient
-	- `value` | Type: `String` -
-	- `depth` | Type: `Int` -
-	- `opcode` | Type: `String` -
-	- `error` | Type: `String` - The error message if applicable
-	- `messageIndex` | Type: `Int` - (Conf)The index of the message within the `records` array
+	- `value` | Type: `String` - The data associated with the message
+	- `depth` | Type: `Int` - The call stack depth of messages
+	- `opcode` | Type: `String` - The name of opcode
+	- `error` | Type: `String` - The error message if applicable. Empty if no error message.
+	- `messageIndex` | Type: `Int` - (Joanes?)
 ##### Example
 ```js
 let message = web3data.addresses("0x407d73d...").messages("0xe9b36f1...")
@@ -541,8 +561,7 @@ console.log(address.messages("0xe9b36f1..."))
 - None
 ##### Returns
 - Type: `Object` - An object contain messages corresponding to the specified address
-	- `totalBalance` | Type `Int` - The total ??
-(Q: Why is this not a string? Why is it also not total records?)
+	- `totalBalance` | Type `String` - The summation of the token unit values
 	- `records` | Type `Array` - An array containing a list of token objects which details tokens owned by the specified address (see below).
 ##### Example
 ```js
@@ -586,8 +605,8 @@ console.log(address.messages("0xe9b36f1..."))
 }
 ```
 
-## Modifiers
-
+### Modifiers
+---
 ### Filters
 ####  .filter(filterOptions)
 `web3data.address(hash).transactions().filter(filterOptions)`
