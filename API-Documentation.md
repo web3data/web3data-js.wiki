@@ -216,7 +216,7 @@ Provides information pertaining to the specified address.
 ##### Parameters
 - None
 ##### Returns
-- Type: `Array` - An array containing information about the specified address organised by blockchain and network (? ordered by likelihood of accuracy ).
+- Type: `Array` - An array containing information about the specified address organised by blockchain and network, ordered by likelihood of accuracy (most probable first and least probable last).
 	- `type` | Type: `String` - The type of account: `address` or `contract`.
 	- `contractTypes`  | Type: `Array` - An array of `Strings` corresponding to the type of contract interface/standard.
 	- `firstSeen` | Type: `String` - The ISO Formatted date of when the address made its first public appearance.
@@ -358,7 +358,7 @@ Retrieves data pertaining to the specified transaction hash.
 	- `value`| Type `String` - The blockchain value
 	- `from` | Type `String` - The address hash of the sender
 	- `to` | Type `String` - The address hash of the recipient
-	- `gasLimit` | Type `Object` - An object containing details about the gas price of the transaction
+	- `gasLimit` | Type `Int` - An object containing details about the gas price of the transaction
 		- `type` | Type `String` - 
 		- `unit` | Type `String` - 
 		- `value` | Type `String` - 
@@ -376,7 +376,8 @@ Retrieves data pertaining to the specified transaction hash.
 		- `unit` | Type `String` - 
 		- `value` | Type `String` - The transaction fee amount
 	-  `miner` | Type `String` - The address hash of the miner who mined the block in which this transaction resides
-
+        -  `inputSize` | Type `Int` - The size in bytes of the input data
+        - `nonce` | Type `Int` - The number of transactions sent from an address (this is typically used to prevent double spending for example)
 ##### Example
 ```js
 let singleTransaction = web3data.addresses("0x407d73d...").transactions("0xe9b36f1...")
@@ -530,7 +531,7 @@ console.log(address.messages())
 	- `depth` | Type: `Int` - The call stack depth of messages
 	- `opcode` | Type: `String` - The name of opcode
 	- `error` | Type: `String` - The error message if applicable. Empty if no error message.
-	- `messageIndex` | Type: `Int` - (Joanes?)
+	- `messageIndex` | Type: `Int` - 
 ##### Example
 ```js
 let message = web3data.addresses("0x407d73d...").messages("0xe9b36f1...")
@@ -589,7 +590,7 @@ console.log(address.messages("0xe9b36f1..."))
 	- `symbol` | Type: `String` - The token symbol
 	- `totalSupply` | Type: `String` - Total number of tokens in circulation
 	- `unitValue` | Type: `String` -
-	- `totalValue` | Type: `String` -
+	- `totalValue` | Type: `String` - 
 ##### Example
 ```js
 
