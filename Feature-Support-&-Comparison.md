@@ -10,32 +10,33 @@ getAccount|✓|✓|✓|✓|
 getHashrate|✓|×|×|
 getGasPrice|✓|✓|✓| Web3.js returns "20000000000", ethers returns: "20000000000", use endpoint: https://docs.amberdata.io/reference/transactions#get-gas-predictions using fastest or average
 getAccounts|✓|✓|×|
-getBlockNumber|✓|✓|✓| Web3.js returns: 7280000, ethers returns: 7280000, use endpoint: https://github.com/amberdata/data-api#get-blocksid using the `block.current`
-getBalance|✓|✓|✓|
-getStorageAt|✓|✓|×|
-getCode|✓|✓|✓|
-getBlock|✓|✓|✓|
-getBlockTransactionCount|✓|×|✓|
-getUncle|✓|×|✓|
-getTransaction|✓|✓|✓|
-getPendingTransactions|✓|×|✓|
-getTransactionFromBlock|✓|×|✓|
+getBlockNumber|✓|✓|✓| [Web3.js](https://web3js.readthedocs.io/en/1.0/web3-eth.html#getblocknumber) &mdash; type `number`,  7280000 <br> [Ethers](https://docs.ethers.io/ethers.js/html/api-providers.html#blockchain-status) &mdash; type `number`, 7280000 <br> Endpoint&mdash;  [/block/:id](https://github.com/amberdata/data-api#get-blocksid) using the `blocks.current`
+getBalance|✓|✓|✓| [Web3.js](https://web3js.readthedocs.io/en/1.0/web3-eth.html#getbalance) &mdash; type `string` <br> [Ethers](https://docs.ethers.io/ethers.js/html/api-providers.html#account) &mdash; type `BigNumber` <br> Endpoint &mdash; [/addresses/:hash/account-balances/latest](https://github.com/amberdata/data-api#get-addresseshashaccount-balanceslatest)&nbsp;`.value`
+getStorageAt|✓|✓|×| 
+getCode|✓|✓|✓| [Web3.js](https://web3js.readthedocs.io/en/1.0/web3-eth.html#getcode) &mdash; type `string` <br> [Ethers](https://docs.ethers.io/ethers.js/html/api-providers.html#contract-state) &mdash; type `string` <br> Endpoint&mdash; [/contracts/:hash](https://github.com/amberdata/data-api#get-contractshash) `.bytecode`
+getBlock <sup>†</sup>|✓|✓|✓| [Web3.js](https://web3js.readthedocs.io/en/1.0/web3-eth.html#getblock) &mdash; type `object` [response](https://web3js.readthedocs.io/en/1.0/web3-eth.html#getblock) <br> Ethers &mdash; type `object` [response](https://docs.ethers.io/ethers.js/html/api-providers.html#block-responses) <br> Endpoint&mdash;  [/blocks/:id?validationMethod=full](https://github.com/amberdata/data-api#get-blocksid) <br>
+getBlockTransactionCount|✓|×|✓| [Web3.js](https://web3js.readthedocs.io/en/1.0/web3-eth.html#getblocktransactioncount) &mdash; type `number` <br> Endpoint&mdash; [/blocks/:id](https://github.com/amberdata/data-api#get-blocksid) `.numTransactions`
+getUncle <sup>†</sup>|✓|×|✓| [Web3.js](https://web3js.readthedocs.io/en/1.0/web3-eth.html#getuncle) &mdash; type `object` [response](https://web3js.readthedocs.io/en/1.0/web3-eth.html#getblock) <br> Endpoint&mdash; [/blocks/:id?validationMethod=full](https://github.com/amberdata/data-api#get-blocksid) `.validations.unlces` <br>This should be evaluated since we just want uncles but it returns a lot of extra data; it also seems like this is subject to change. See [AL-1874](https://amberdata.atlassian.net/browse/AL-1874).
+getTransaction <sup>†</sup>|✓|✓|✓| [Web3.js](https://web3js.readthedocs.io/en/1.0/web3-eth.html#gettransaction) &mdash; type `object` [response](https://web3js.readthedocs.io/en/1.0/web3-eth.html#eth-gettransaction-return) <br> [Ethers](https://docs.ethers.io/ethers.js/html/api-providers.html#blockchain-status) &mdash; type `object` [response](https://docs.ethers.io/ethers.js/html/api-providers.html#transaction-response) <br> Endpoint&mdash; [/transactions/:hash](https://github.com/amberdata/data-api#get-transactionshash)
+getPendingTransactions|✓|×|✓| [Web3.js](https://web3js.readthedocs.io/en/1.0/web3-eth.html#getpendingtransactions) &mdash; type `object` [response](https://web3js.readthedocs.io/en/1.0/web3-eth.html#eth-getpendingtransactions-return) <br> Endpoint&mdash; [/transactions?status=pending](https://github.com/amberdata/data-api#get-transactions)
+getTransactionFromBlock|✓|×|✓| [Web3.js](https://web3js.readthedocs.io/en/1.0/web3-eth.html#gettransactionfromblock) &mdash; type `object` [response](https://web3js.readthedocs.io/en/1.0/web3-eth.html#eth-gettransaction-return) <br> Endpoint&mdash; [/blocks/:id/transactions](https://github.com/amberdata/data-api#get-blocksidtransactions) `payload.records[index]` to retrieve by block and index
 getTransactionReceipt|✓|✓|?|
-getTransactionCount|✓|✓|✓|
+getTransactionCount|✓|✓|✓| [Web3.js](https://web3js.readthedocs.io/en/1.0/web3-eth.html#gettransactioncount) &mdash; type `number` <br> [Ethers](https://docs.ethers.io/ethers.js/html/api-providers.html#account) &mdash; type `BigNumber` <br> Endpoint&mdash; *currently I don't think this is possible*
 sendTransaction|✓|✓|×|
 sendSignedTransaction|✓|×|×|
 sign|✓|✓|×|
 signTransaction|✓|✓|×|
 call|✓|✓|×|
 estimateGas|✓|✓|×|
-getPastLogs|✓|✓|✓| Ethersjs - getLogs()
+getPastLogs <sup>†</sup>|✓|✓|✓| [Web3.js](https://web3js.readthedocs.io/en/1.0/web3-eth.html#getpastlogs) &mdash; type `array`of `object`s [response](https://web3js.readthedocs.io/en/1.0/web3-eth.html#eth-getpastlogs-return) <br> [Ethers](https://docs.ethers.io/ethers.js/html/api-providers.html#contract-state) *getLogs()* &mdash; type `array` of [Log](https://docs.ethers.io/ethers.js/html/api-providers.html#log) `object`s [response](https://docs.ethers.io/ethers.js/html/api-providers.html#contract-state) <br> Endpoint&mdash; [/addresses/:hash/logs](https://github.com/amberdata/data-api#get-addresseshashlogs)<br>This one is really wonky, web3js gets **ALL** past logs. ethersjs can only get past logs of a specific contract, same with our endpoint as seen above. Only this `/search/logs` endpoint can do that.
 getWork|✓|×|×|
 submitWork|✓|×|×|
-getChainId|✓|×|✓|
-Contract.getPastEvents|✓|×|✓|
+getChainId|✓|✓|✓| [Web3.js](https://web3js.readthedocs.io/en/1.0/web3-eth.html#getchainid) &mdash; type `string` <br> [Ethers](https://docs.ethers.io/ethers.js/html/api-providers.html#id2) &mdash; type `object` `network.chainId` <br>Endpoint&mdash; ???????????
+Contract.getPastEvents|✓|×|✓| [Web3.js](https://web3js.readthedocs.io/en/1.0/web3-eth-contract.html#getpastevents) &mdash; type `array` of `object`s [response](https://web3js.readthedocs.io/en/1.0/web3-eth-contract.html#id38) <br> [Ethers](https://docs.ethers.io/ethers.js/html/api-providers.html#contract-state) *getLogs()* &mdash; type `array` of [Log](https://docs.ethers.io/ethers.js/html/api-providers.html#log) `object`s [response](https://docs.ethers.io/ethers.js/html/api-providers.html#contract-state) <br> Endpoint&mdash;[ /addresses/:hash/logs](https://github.com/amberdata/data-api#get-addresseshashlogs)
 utils|✓|✓|?|
-getEtherPrice|×|✓|✓|
+getEtherPrice|×|✓|✓| Web3.js &mdash; type <br> Ethers &mdash; type didn’t see this for ethersjs <br> Endpoint
 
+† All endpoints return lots of data points that may require direct comparisons.
 
 ### Websockets
 Feature | Web3.js | Ethers.js | Support in Web3data.js | Notes
