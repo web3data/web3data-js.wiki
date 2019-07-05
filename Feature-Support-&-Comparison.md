@@ -8,7 +8,7 @@ Feature | Web3.js | Ethers.js | Support in Web3data.js | Notes |
 --- | --- | --- | --- | ---
 getAccount|✓|✓|✓|✓|
 getHashrate|✓|×|×|
-getGasPrice|✓|✓|✓| Web3.js returns "20000000000", ethers returns: "20000000000", use endpoint: https://docs.amberdata.io/reference/transactions#get-gas-predictions using fastest or average
+getGasPrice|✓|✓|✓| Web3.js returns "20000000000", ethers returns: "20000000000", use endpoint: https://docs.amberdata.io/reference/transactions#get-gas-predictions using fastest or average<br> Namespace: `transactions` 
 getAccounts|✓|✓|×|
 getBlockNumber|✓|✓|✓| [Web3.js](https://web3js.readthedocs.io/en/1.0/web3-eth.html#getblocknumber) &mdash; type `number`,  7280000 <br> [Ethers](https://docs.ethers.io/ethers.js/html/api-providers.html#blockchain-status) &mdash; type `number`, 7280000 <br> Endpoint&mdash;  [/block/:id](https://github.com/amberdata/data-api#get-blocksid) using the `blocks.current`
 getBalance|✓|✓|✓| [Web3.js](https://web3js.readthedocs.io/en/1.0/web3-eth.html#getbalance) &mdash; type `string` <br> [Ethers](https://docs.ethers.io/ethers.js/html/api-providers.html#account) &mdash; type `BigNumber` <br> Endpoint &mdash; [/addresses/:hash/account-balances/latest](https://github.com/amberdata/data-api#get-addresseshashaccount-balanceslatest)&nbsp;`.value`
