@@ -4,7 +4,7 @@ Details about web3.js & ethers.js
 * Web3.js: https://web3js.readthedocs.io/en/1.0/web3-eth.html
 * Ethers.js: https://docs.ethers.io/ethers.js/html/api-providers.html#network
 
-Feature | Web3.js | Ethers.js | Support in Web3data.js | Notes |
+Feature | Web3.js | Ethers.js | Planned for Web3data.js | Notes |
 --- | --- | --- | --- | ---
 getAccount|✓|✓|✓|✓|
 getHashrate|✓|×|×|
@@ -39,7 +39,7 @@ getEtherPrice|×|×|✓| Web3.js &mdash; type <br> Ethers &mdash; type didn’t 
 † All endpoints return lots of data points that may require direct comparisons.
 
 ### Websockets
-Feature | Web3.js | Ethers.js | Support in Web3data.js | Notes
+Feature | Web3.js | Ethers.js | Planned for Web3data.js | Notes
 --- | --- | --- | --- | ---
 Contract.on|✓|✓|✓|
 Contract.once|✓|✓|✓|
