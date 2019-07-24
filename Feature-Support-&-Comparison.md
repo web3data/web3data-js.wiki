@@ -34,7 +34,7 @@ submitWork|✓|×|×|-|
 getChainId|✓|✓|✓|blocked |[Web3.js](https://web3js.readthedocs.io/en/1.0/web3-eth.html#getchainid) &mdash; type `string` <br> [Ethers](https://docs.ethers.io/ethers.js/html/api-providers.html#id2) &mdash; type `object` `network.chainId` <br>Endpoint&mdash; ???????????
 Contract.getPastEvents|✓|×|✓| blocked |[Web3.js](https://web3js.readthedocs.io/en/1.0/web3-eth-contract.html#getpastevents) &mdash; type `array` of `object`s [response](https://web3js.readthedocs.io/en/1.0/web3-eth-contract.html#id38) <br> [Ethers](https://docs.ethers.io/ethers.js/html/api-providers.html#contract-state) *getLogs()* &mdash; type `array` of [Log](https://docs.ethers.io/ethers.js/html/api-providers.html#log) `object`s [response](https://docs.ethers.io/ethers.js/html/api-providers.html#contract-state) <br> Endpoint&mdash;[ /addresses/:hash/logs](https://github.com/amberdata/data-api#get-addresseshashlogs)
 utils|✓|✓|?||
-getEtherPrice|×|×|✓| pending |Web3.js &mdash; type <br> Ethers &mdash; type didn’t see this for ethersjs <br> Endpoint
+getEtherPrice|×|×|✓| pending |Web3.js &mdash; type <br> Ethers &mdash; type didn’t see this for ethersjs <br> Endpoint <br> `getEtherPrice([currency])`
 
 † All endpoints return lots of data points that may require direct comparisons.
 
