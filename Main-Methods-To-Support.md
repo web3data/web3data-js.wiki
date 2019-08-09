@@ -1,0 +1,4 @@
+Method | Endpoints | Options(params) | Use Cases | Implemented | Notes 
+--- | --- | --- | --- | ---| ---
+`address.getInformation()` | `/addresses/hash/information` | &middot; hash <br> &middot; includePrice | &middot; get my balance info <br> &middot; get token holdings <br> &middot; get contract information | &times; ||
+`address.getMultipleBalances()` | &middot; `/addresses/:hash/balances`<br>&middot; `/addresses/balances` | &middot; [ hash ] <br> &middot; includePrice | &middot; get ether balances for an address(es) <br> &middot; get token balances & prices for an address(es)  | &times; | if you get 1 address hit `/addresses/:hash/balances` endpoint<br> maybe limit # of addresses; max 100; |
