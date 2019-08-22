@@ -44,7 +44,8 @@ Method | Endpoints | Options(params) | Use Cases | Implemented | Notes
 `market.getTokenPrices(hash [, filters])` | `/market/tokens/prices/:hash/historical`<br>`/market/tokens/prices/:hash/latest`| params | get current and historical token prices | &times; | use historical endpoint if `startDate` or `endDate` is specified
 `market.getTrades(pair [, filters])` | `/market/trades/:pair/historical` | params | can get trade data; useful for trading | &times; | -
 |**Transactions**||||
-`transactions.getAll([hash, filters])` | `/transactions`<br>`/transactions/:hash` | params | get detailed information about hashes; can even be used to prove transaction validity | &times; | if hash specified then use `/transactions/:hash`
+`transactions.getTransaction(hash [, filters])` | `/transactions/:hash` | params | get detailed information about a single hash; can even be used to prove transaction validity | &times; | 
+`transactions.getAll([filters])` | `/transactions` | params | get detailed information about hashes; can even be used to prove transaction validity | &times; | 
 `transactions.getGasPercentiles([filters])` | `/transactions/gas/percentiles` | params | useful metric for analyzing transaction data | &times;| -
 `transactions.getGasPredictions()` | `/transactions/gas/predictions` | params | know how long it will take for transaction to confirm | &times;| -
 `transactions.getVolume([filters])` | `/transactions/volume` | params | useful metric for network/blockchain analytics | &times;| -
