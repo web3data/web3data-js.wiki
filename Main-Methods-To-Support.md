@@ -3,19 +3,19 @@ Method | Endpoints | Options(params) | Use Cases | Implemented | Notes
 |**Addresses**||||
 `address.getInformation(address [, filters])` | `/addresses/hash/information` | &middot; hash <br> &middot; includePrice | &middot; get my balance info <br> &middot; get token holdings <br> &middot; get contract information | &times; |-
 `address.getMultipleBalances(addresses [, filters])` | -`/addresses/:hash/balances`<br>`/addresses/balances` | &middot;  hash <br> &middot; addresses | &middot; get ether balances for an address(es) <br> &middot; get token balances & prices for an address(es)  | &times; | if you get 1 address hit `/addresses/:hash/balances` endpoint<br> maybe limit # of addresses; max 100;<br>`addresses` q-param is required on the endpoint thus it will be it's own param in the method.<br>use historical endpoint if `startDate` or `endDate` is specified | -
-`addresses.getAll([filters])` | `/addresses` | params | &middot; get all addresses on a given chain | &times; | -
-`addresses.getBalance(address [, filters])` | `/addresses/:hash/account-balances/historical`<br>`/addresses/:hash/account-balances/latest` | params | &middot; just get ether balance and metadata<br>&middot; get historical balance &mdash;useful for wallets | &times;| uses historical endpoint if asking for past balance
-`addresses.getAdoption(address [, filters])` | `/addresses/:hash/adoption` | params | &middot; want to know if a token/dapp is getting popular |&times;| -
-`addresses.getFunctions(address [, filters])` | `/addresses/:hash/functions` | params | getting raw internal messages-can see contract interactions | &times; | -
-`addresses.getInternalMessages(address [, filters])` | `/addresses/:hash/internal-messages` | params | (see above) | &times; | same as above
-`addresses.getLogs(address [, filters])` | `/addresses/:hash/logs` | params | allows for searching through logs of a contract | &times; | returns formatted logs uses the contract abi to get human readable events (if available) otherwise returns raw logs <br>`web3data.getPastLogs()` from web3js returns raw logs
-`addresses.getMetadata(address [, filters])` | `/addresses/:hash/metadata` | params | get network info about an address can detect which net work an address is on | &times; | -
-`addresses.getTransactions(address [, filters])` | `/addresses/:hash/transactions` | params | getting list of all transactions by an address | &times; | -
-`addresses.getPendingTransactions(address [, filters])` | `/addresses/:hash/pending-transactions` | params | get all of an addresses pending transactions | &times; | (as many as possible- don't have 100% access to the entire pending pool)
-~~`addresses.getTokenBalances()`~~ | `/addresses/:hash/token-balances` | params | get the historical token balances of the address | &times; |  -
-`addresses.getTokens(address [, filters])` | `/addresses/:hash/tokens` | params | get the tokens that an address holds | &times; | unsupported it's a dup of `/tokens/:hash/holders/latest`
-`addresses.getTokenTransfers(address [, filters])` | `/addresses/:hash/token-transfers` | params | getting the token transfers of an address instead of sifting through the logs | &times; | -
-`addresses.getUsage(address [, filters])` | `/addresses/:hash/usage` | params | check the popularity of a token/dapp | &times; | -
+`address.getAll([filters])` | `/addresses` | params | &middot; get all addresses on a given chain | &times; | -
+`address.getBalance(address [, filters])` | `/addresses/:hash/account-balances/historical`<br>`/addresses/:hash/account-balances/latest` | params | &middot; just get ether balance and metadata<br>&middot; get historical balance &mdash;useful for wallets | &times;| uses historical endpoint if asking for past balance
+`address.getAdoption(address [, filters])` | `/addresses/:hash/adoption` | params | &middot; want to know if a token/dapp is getting popular |&times;| -
+`address.getFunctions(address [, filters])` | `/addresses/:hash/functions` | params | getting raw internal messages-can see contract interactions | &times; | -
+`address.getInternalMessages(address [, filters])` | `/addresses/:hash/internal-messages` | params | (see above) | &times; | same as above
+`address.getLogs(address [, filters])` | `/addresses/:hash/logs` | params | allows for searching through logs of a contract | &times; | returns formatted logs uses the contract abi to get human readable events (if available) otherwise returns raw logs <br>`web3data.getPastLogs()` from web3js returns raw logs
+`address.getMetadata(address [, filters])` | `/addresses/:hash/metadata` | params | get network info about an address can detect which net work an address is on | &times; | -
+`address.getTransactions(address [, filters])` | `/addresses/:hash/transactions` | params | getting list of all transactions by an address | &times; | -
+`address.getPendingTransactions(address [, filters])` | `/addresses/:hash/pending-transactions` | params | get all of an addresses pending transactions | &times; | (as many as possible- don't have 100% access to the entire pending pool)
+~~`address.getTokenBalances()`~~ | `/addresses/:hash/token-balances` | params | get the historical token balances of the address | &times; |  -
+`address.getTokens(address [, filters])` | `/addresses/:hash/tokens` | params | get the tokens that an address holds | &times; | unsupported it's a dup of `/tokens/:hash/holders/latest`
+`address.getTokenTransfers(address [, filters])` | `/addresses/:hash/token-transfers` | params | getting the token transfers of an address instead of sifting through the logs | &times; | -
+`address.getUsage(address [, filters])` | `/addresses/:hash/usage` | params | check the popularity of a token/dapp | &times; | -
 |**Blocks**||||
 `blocks.getBlock(id [, filters])` | `/blocks/:id` | params | get details about a given block | &times; | -
 `blocks.getAll([filters])` | `/blocks` | params | get a set of blocks  | &times; | -
